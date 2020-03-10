@@ -11,3 +11,7 @@ sam package --template-file template.yaml --output-template-file output.yaml --s
 
 # deploy to CloudFormation
 sam deploy --template-file output.yaml --stack-name BasicAWSAPIGatewayDemo --capabilities CAPABILITY_IAM
+sam deploy --template-file output.yaml --stack-name BasicCustomAuthorizer --capabilities CAPABILITY_IAM
+
+# copy swagger definition to s3 bucket
+aws s3 cp swagger.yaml s3://rb-deploy-bucket/swagger.yaml

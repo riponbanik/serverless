@@ -14,10 +14,27 @@ Resources:
     Properties:
       Name: Basic AWS Api Gateway
       StageName: Staging
+      Auth:
+        Authorizers:
+          BasicAuthorizer:
+            FunctionPayloadType: TOKEN
+            FunctionArn:
+              Fn::ImportValue: BasicAuthorizerFunction-Arn
+            Identity:
+              Header: Authorization
+              ValidationExpression: ^[Bb]earer [-0-9a-zA-z\.]*$
+              ReauthorizeEvery: 0
+        DefaultAuthorizer: BasicAuthorizer
+      Cors: '''*'''
+      DefinitionBody:
+        Fn::Transform:
+          Name: AWS::Include
+          Parameters:
+            Location: s3://rb-deploy-bucket/swagger.yaml
   HelloWorldFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: s3://rb-deploy-bucket/cdbb8544732ef491f9a41b7ea8f7bf90
+      CodeUri: s3://rb-deploy-bucket/6cfd057024111f59c803fcd7e332a249
       Handler: app.lambdaHandler
       Runtime: nodejs12.x
       Events:
