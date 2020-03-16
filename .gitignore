@@ -17,3 +17,4 @@
 **/logs/
 **/.env
 **/.zip
+**/node_modules/
