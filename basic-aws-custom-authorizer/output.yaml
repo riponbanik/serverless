@@ -7,7 +7,7 @@ Resources:
   BasicAuthorizerFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: s3://rb-deploy-bucket/d4b6e0fc56a1c15b2d8af68220ecaa9e
+      CodeUri: s3://rb-deploy-bucket/558f0f8bb95f078dfd8a3eff83b46e99
       Handler: src.app.lambda_handler
       Runtime: python3.7
 Outputs:

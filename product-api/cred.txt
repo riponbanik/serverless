@@ -1,0 +1,6 @@
+App client id: 59umade989l0nmlhkst5leoqd5
+App client secret: 1hmmjo3jfh5a4h2hg4o1e8pc5r29v4hv5gh9sv33f0ske7gkansk
+Amazon Cognito Domain: 	
+api-product-rb.auth.ap-southeast-2.amazoncognito.com
+
+API Gateway Endpoint: https://vaiqfx88h4.execute-api.ap-southeast-2.amazonaws.com/dev

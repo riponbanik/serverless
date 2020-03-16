@@ -22,7 +22,8 @@ def lambda_handler(event, context):
     3. Lookup in a self-managed DB
     '''
 
-    try:
+    try:        
+        print("Token: " + token)        
         decoded = jwt.decode(token, base64.urlsafe_b64decode(
             'c2VjcmV0MTIz'), algorithms='HS256')  # dummy secret please do not use
     except Exception as e:
