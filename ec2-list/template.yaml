@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  ec2-metadata
+
+  Sample SAM Template for ec2-metadata
+  
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 3
+
+Resources:
+  EC2ListApiGateway:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: EC2List AWS Api Gateway
+      StageName: Staging
+      # Auth:
+      #   Authorizers:
+      #     BasicAuthorizer:
+      #       FunctionPayloadType: TOKEN
+      #       FunctionArn: !ImportValue BasicAuthorizerFunction-Arn
+      #       Identity:
+      #         Header: Authorization
+      #         ValidationExpression: ^[Bb]earer [-0-9a-zA-z\.]*$
+      #         ReauthorizeEvery: 0
+      #   DefaultAuthorizer: BasicAuthorizer
+      # # Auth:
+      # #   ApiKeyRequired: true 
+      Cors: "'*'"
+      DefinitionBody:
+        'Fn::Transform':
+          Name: 'AWS::Include'
+          Parameters:
+            Location: s3://rb-deploy-bucket/ec2_list/swagger.yaml
+
+  EC2ListFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: app/
+      Handler: ec2.handler
+      Runtime: nodejs12.x
+      Events:
+        Root:
+          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Properties:
+            RestApiId: !Ref EC2ListApiGateway
+            Path: /instances
+            Method: get
+
+Outputs:
+  # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
+  # Find out more about other implicit resources you can reference within SAM
+  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+  EC2ListApiGateway:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${EC2ListApiGateway}.execute-api.${AWS::Region}.amazonaws.com/Staging"
+  EC2ListFunction:
+    Description: "Lambda Function ARN"
+    Value: !GetAtt EC2ListFunction.Arn
+  EC2ListFunctionIamRole:
+    Description: "Implicit IAM Role created"
+    Value: !GetAtt EC2ListFunction.Arn

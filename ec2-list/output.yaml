@@ -1,0 +1,53 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'ec2-metadata
+
+  Sample SAM Template for ec2-metadata
+
+  '
+Globals:
+  Function:
+    Timeout: 3
+Resources:
+  EC2ListApiGateway:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: EC2List AWS Api Gateway
+      StageName: Staging
+      Cors: '''*'''
+      DefinitionBody:
+        Fn::Transform:
+          Name: AWS::Include
+          Parameters:
+            Location: s3://rb-deploy-bucket/ec2_list/swagger.yaml
+  EC2ListFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: s3://rb-deploy-bucket/ed0eb8c8d90136db9073e37992fa773f
+      Handler: ec2.handler
+      Runtime: nodejs12.x
+      Events:
+        Root:
+          Type: Api
+          Properties:
+            RestApiId:
+              Ref: EC2ListApiGateway
+            Path: /instances
+            Method: get
+Outputs:
+  EC2ListApiGateway:
+    Description: API Gateway endpoint URL
+    Value:
+      Fn::Sub: https://${EC2ListApiGateway}.execute-api.${AWS::Region}.amazonaws.com/Staging
+  EC2ListFunction:
+    Description: Lambda Function ARN
+    Value:
+      Fn::GetAtt:
+      - EC2ListFunction
+      - Arn
+  EC2ListFunctionIamRole:
+    Description: Implicit IAM Role created
+    Value:
+      Fn::GetAtt:
+      - EC2ListFunction
+      - Arn
