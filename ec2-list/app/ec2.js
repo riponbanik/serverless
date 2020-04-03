@@ -15,9 +15,18 @@ const REGION = 'ap-southeast-2';
  * @returns {Object} object - API Gateway Lambda Proxy Output Format
  * 
  */
-exports.handler = function(event, context, callback) {
-    
-    // Load the AWS SDK for Node.js
+exports.handler = function(event, context, callback) {   
+    try {
+      response = module.exports.get_all_instances();  
+      callback(null, response);             
+        
+    } catch (err) {        
+        callback(err);
+    }    
+};
+
+exports.get_all_instances = function() {   
+   // Load the AWS SDK for Node.js
     var AWS = require('aws-sdk');
     
     // Set the region 
@@ -35,6 +44,7 @@ exports.handler = function(event, context, callback) {
         ec2.describeInstances(params, function(err, data) {
             if (err) {
                 console.log("Error", err.stack);
+                return err;
                 //callback(err);
             } else {
                 console.log("Success", JSON.stringify(data));
@@ -45,8 +55,7 @@ exports.handler = function(event, context, callback) {
                   };
                 });
                 console.log("Instances", JSON.stringify(instances));
-                //callback(null, instances);
-
+                
                 // const ret = await axios(url);
                 response = {
                     'statusCode': 200,
@@ -55,6 +64,7 @@ exports.handler = function(event, context, callback) {
                     },
                     'body': JSON.stringify(instances)
                 }
+                //callback(null, response);
             }
         });    
         
@@ -64,5 +74,5 @@ exports.handler = function(event, context, callback) {
     }
 
     return response
-};
+}
 
