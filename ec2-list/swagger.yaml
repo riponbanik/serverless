@@ -1,8 +1,8 @@
 swagger: '2.0'
 info:
-  description: 'This is a sample API for rating movies.'
+  description: 'This is a sample API.'
   version: '1.0.0'
-  title: AutoGate Admin Service Management Gateway
+  title: API Gateway Schema
 
 paths:
   /instances:

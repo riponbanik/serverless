@@ -4,16 +4,15 @@
  * Module dependencies.
  */
 
-var app = require('./ec2');
-var debug = require('debug');
+var app = require('./app');
+var debug = require('debug')('passport-local-express4:server');
 var http = require('http');
 
 /**
  * Get port from environment and store in Express.
  */
 
-var port = normalizePort(process.env.PORT || '3000');
-app = app.handler();
+var port = normalizePort(process.env.PORT || '30000');
 app.set('port', port);
 
 /**
@@ -22,13 +21,15 @@ app.set('port', port);
 
 var server = http.createServer(app);
 
-/**
- * Listen on provided port, on all network interfaces.
- */
-
 server.listen(port);
 server.on('error', onError);
 server.on('listening', onListening);
+
+// var server = app.listen(30000, function () {
+//   console.log('Example app listening at http://%s:%s',
+//     server.address().address, server.address().port);
+// });
+
 
 /**
  * Normalize a port into a number, string, or false.
@@ -87,5 +88,7 @@ function onListening() {
   var bind = typeof addr === 'string'
     ? 'pipe ' + addr
     : 'port ' + addr.port;
-  debug('Listening on ' + bind);
+  //debug('Listening on ' + bind);
+  console.log('The app listening at http://%s:%s',
+    server.address().address, server.address().port);
 }

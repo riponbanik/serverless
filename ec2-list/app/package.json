@@ -1,22 +1,26 @@
 {
-  "name": "hello_world",
-  "version": "1.0.0",
-  "description": "hello world sample for NodeJS",
-  "main": "app.js",
-  "repository": "https://github.com/awslabs/aws-sam-cli/tree/develop/samcli/local/init/templates/cookiecutter-aws-sam-hello-nodejs",
-  "author": "SAM CLI",
-  "license": "MIT",
-  "dependencies": {
-    "aws-sdk": "^2.652.0",
-    "axios": "^0.18.0",
-    "debug": "^4.1.1",
-    "http": "0.0.1-security"
-  },
+  "name": "pasport-github",
+  "version": "0.0.0",
+  "private": true,
+  "author": "Ripon Banik",
+  "license": "ISC",
+  "main": "server.js",
   "scripts": {
-    "test": "mocha tests/unit/"
+    "start": "node ./bin/www",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "devDependencies": {
-    "chai": "^4.2.0",
-    "mocha": "^6.1.4"
+  "dependencies": {
+    "cookie-parser": "~1.4.3",
+    "debug": "~2.6.9",
+    "express": "~4.16.0",
+    "express-session": "^1.11.3",
+    "http-errors": "~1.6.2",
+    "ejs": "~2.5.2",
+    "jade": "~1.11.0",
+    "json2html": "0.0.8",
+    "morgan": "~1.9.0",
+    "passport": "^0.3.0",
+    "passport-github": "^1.1.0",
+    "request": "2.88.2"
   }
 }
