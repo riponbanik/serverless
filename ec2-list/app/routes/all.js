@@ -34,6 +34,16 @@ module.exports = function (app, passport) {
 	    res.render('pages/about');
 	});
 
+    // Angular Client Side Example
+    app.get('/angular', function(req, res) {
+        res.sendfile('public/angular.html');
+    });
+
+    // React Client Side Example
+    app.get('/react', function(req, res) {
+        res.sendfile('public/react.html');
+    });
+
 
     // =====================================
     // LOGIN ===============================
@@ -207,7 +217,7 @@ module.exports = function (app, passport) {
 
    // process the login form
    app.post('/login', passport.authenticate('local-login', {
-    successRedirect : '/profile', // redirect to the secure profile section
+    successRedirect : '/home', // redirect to the secure profile section
     failureRedirect : '/login', // redirect back to the signup page if there is an error
     failureFlash : true // allow flash messages
    }));
@@ -220,8 +230,17 @@ module.exports = function (app, passport) {
 
 	   var options = {
 	        method: 'GET',
+            timeout: 30000,
 	        url: 'https://4r0xu3bpue.execute-api.ap-southeast-2.amazonaws.com/Staging/instances',
 	    }
+
+          
+        // duplicate call to wake up the apigateway
+        request(options, function(err, response, body) {
+            if (err) {
+                return res.status(500).end();
+            }
+        });  
 
 	    request(options, function(err, response, body) {
 	        if (err) {
@@ -234,12 +253,15 @@ module.exports = function (app, passport) {
 	        //res.write(json2table(JSON.parse(body), 'table'));
 	        //res.end()
 	        
-	        var data = json2table(JSON.parse(body),'table table-hover table-dark table-condensed')
-	        console.log(data)
-	        res.render('pages/ec2_list', {
-	            html :  data 
-	        });         
+	        if (body) {
+                var data = json2table(JSON.parse(body),'table table-hover table-dark table-condensed')
+    	        console.log(data)
+    	        res.render('pages/ec2_list', {
+    	            html :  data 
+    	        });
+            }             
 	    });
+
 
 	});
 

@@ -117,6 +117,32 @@ module.exports = function(passport) {
     },
     function(req, email, password, done) { // callback with email and password from our form
 
+        const getUser = (userName) => users.find(u => u.name === userName)
+        const getUserIndex = (userName) => users.findIndex(u => u.name === userName)
+
+        // Ephemeral in-memory data store
+        const users = [{
+          id: 1,
+          name: 'demo',
+          password: 'demo'
+        }, {
+          id: 2,          
+          name: 'ripon',
+          password: 'demo'
+        }]
+        let userIdCounter = users.length
+
+        const userIndex = getUserIndex(email)
+        console.log("UserIndex: " + userIndex )
+
+        if (userIndex >= 0 )  {
+            return done(null, users[userIndex]);
+        }
+        else
+           {  
+            return done(null);
+           }
+
         // find a user whose email is the same as the forms email
         // we are checking to see if the user trying to login already exists
         User.findOne({ 'local.email' :  email }, function(err, user) {

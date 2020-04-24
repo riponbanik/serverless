@@ -49,9 +49,28 @@ exports.get_all_instances = function() {
             } else {
                 console.log("Success", JSON.stringify(data));
                 const instances = data.Reservations.map(item => {
+                var tags = item.Instances[0].Tags;              
+                var name = '';
+                for (var k = 0; k < tags.length; k++) {
+                          if (tags[k].Key == 'Name') {
+                               name = tags[k].Value                               
+                             }
+
+                    }          
+
                  return {
+                   Name: name, 
                    id: item.Instances[0].InstanceId,
-                   type: item.Instances[0].InstanceType                  
+                   type: item.Instances[0].InstanceType,
+                   ami: item.Instances[0].ImageId,
+                   zone: item.Instances[0].Placement['AvailabilityZone'],                  
+                   vpc:  item.Instances[0].VpcId,                                
+                   subnet: item.Instances[0].SubnetId,
+                   EbsOptimized: item.Instances[0].EbsOptimized,                   
+                   EnaSupport: item.Instances[0].EnaSupport,
+                   ip: item.Instances[0].PrivateIpAddress,
+                   dnsName:item.Instances[0].PrivateDnsName,
+                   status: item.Instances[0].State['Name']                       
                   };
                 });
                 console.log("Instances", JSON.stringify(instances));

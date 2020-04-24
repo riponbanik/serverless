@@ -22,6 +22,7 @@ app.set('port', port);
 var server = http.createServer(app);
 
 server.listen(port);
+server.timeout = 30000;
 server.on('error', onError);
 server.on('listening', onListening);
 
@@ -88,7 +89,7 @@ function onListening() {
   var bind = typeof addr === 'string'
     ? 'pipe ' + addr
     : 'port ' + addr.port;
-  //debug('Listening on ' + bind);
+  //debug('Listening on ' + bind);  
   console.log('The app listening at http://%s:%s',
     server.address().address, server.address().port);
 }

@@ -23,7 +23,7 @@ Resources:
   EC2ListFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: s3://rb-deploy-bucket/6593c8c015d2e7c773c4dbd6d30b2c66
+      CodeUri: s3://rb-deploy-bucket/3698223bb98dc601a86f3e879549e902
       Handler: ec2.handler
       Runtime: nodejs12.x
       Events:
