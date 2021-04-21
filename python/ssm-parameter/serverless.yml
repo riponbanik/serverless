@@ -1,0 +1,25 @@
+service: cloudwatch-ssm
+
+provider:
+  name: aws
+  runtime: python3.6
+  stage: dev
+  region: us-east-1
+  iamRoleStatements:
+    - Effect: "Allow"
+      Action:
+        - "ssm:DescribeParameters"
+      Resource: "*"
+  environment:
+    SLACK_URL: 'INSERT SLACK URL'
+
+functions:
+  parameter:
+    handler: handler.parameter
+    events:
+      - cloudwatchEvent:
+          event:
+            source:
+              - "aws.ssm"
+            detail-type:
+              - "Parameter Store Change"
